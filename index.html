@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GateCraft — Digital Logic Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Title Bar -->
+    <header class="title-bar">
+      <div class="title-left">
+        <span class="badge">TASK_05</span>
+        <h1>GATECRAFT.JS</h1>
+      </div>
+
+      <div class="sim-controls" role="group" aria-label="Simulation controls">
+        <button type="button" class="btn btn-lime" id="play-btn">▶ Play</button>
+        <button type="button" class="btn" id="pause-btn">⏸ Pause</button>
+        <button type="button" class="btn btn-yellow" id="step-btn">⏭ Step</button>
+        <label class="speed-control" for="speed-slider">
+          <span>TPS: <strong id="speed-label">4</strong>Hz</span>
+          <input type="range" id="speed-slider" min="1" max="20" value="4" />
+        </label>
+        <span class="tick-badge" id="tick-display">TICK: 0</span>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <!-- Left Component & Presets Sidebar -->
+      <aside class="sidebar" aria-label="Components and circuit actions">
+        <section class="side-group">
+          <h2>COMPONENTS</h2>
+          <div class="comp-grid">
+            <button type="button" class="btn comp-btn" data-type="INPUT">+ Toggle In</button>
+            <button type="button" class="btn comp-btn" data-type="CLOCK">+ Clock</button>
+            <button type="button" class="btn comp-btn" data-type="LED">+ LED Out</button>
+            <button type="button" class="btn comp-btn" data-type="AND">+ AND</button>
+            <button type="button" class="btn comp-btn" data-type="OR">+ OR</button>
+            <button type="button" class="btn comp-btn" data-type="NOT">+ NOT</button>
+            <button type="button" class="btn comp-btn" data-type="XOR">+ XOR</button>
+            <button type="button" class="btn comp-btn" data-type="NOR">+ NOR</button>
+          </div>
+        </section>
+
+        <section class="side-group">
+          <h2>PRESETS</h2>
+          <div class="stack">
+            <button type="button" class="btn btn-yellow" id="preset-sr-btn">Load SR-Latch (Feedback)</button>
+            <button type="button" class="btn" id="preset-ha-btn">Load Half Adder</button>
+          </div>
+        </section>
+
+        <section class="side-group">
+          <h2>HISTORY</h2>
+          <div class="btn-row">
+            <button type="button" class="btn" id="undo-btn">Undo</button>
+            <button type="button" class="btn" id="redo-btn">Redo</button>
+          </div>
+        </section>
+
+        <section class="side-group">
+          <h2>SAVE / LOAD JSON</h2>
+          <div class="stack">
+            <button type="button" class="btn btn-lime" id="export-btn">Export JSON</button>
+            <label class="btn file-label" for="import-input">Import JSON</label>
+            <input type="file" id="import-input" accept=".json,application/json" hidden />
+            <button type="button" class="btn btn-danger" id="clear-btn">Clear Board</button>
+          </div>
+        </section>
+
+        <section class="side-group legend">
+          <h2>HOW TO WIRE</h2>
+          <p>• Click <strong>Output pin (right)</strong> → click <strong>Input pin (left)</strong> to wire.</p>
+          <p>• Click a <strong>wire</strong> to delete it.</p>
+          <p>• Click a gate's <strong>×</strong> button to delete gate + all attached wires.</p>
+          <p>• Click <strong>Toggle In</strong> body to flip 0 / 1.</p>
+        </section>
+      </aside>
+
+      <!-- Main Fixed-Grid Canvas Workspace -->
+      <section class="board-column" aria-label="Circuit workspace">
+        <div class="board-wrap" id="board-wrap">
+          <div class="board" id="board">
+            <svg id="wire-layer" class="wire-layer" aria-hidden="true"></svg>
+            <div id="gate-layer" class="gate-layer"></div>
+          </div>
+        </div>
+
+        <!-- Live Square-Wave Timing Diagram (Optional Bonus) -->
+        <section class="timing-panel" aria-label="Live timing diagram">
+          <div class="timing-header">
+            <span>TIMING DIAGRAM (LIVE LED / CLOCK SIGNALS)</span>
+            <span id="status-text" class="status-text">Ready. Click a preset or place gates to begin.</span>
+          </div>
+          <canvas id="timing-canvas" width="960" height="84"></canvas>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
